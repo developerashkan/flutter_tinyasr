@@ -1,0 +1,51 @@
+name: flutter_tinyasr
+description: >-
+  Offline speech to text for Flutter in 73 languages. Microphone, model downloads and audio files included.
+  Built on tinyasr.
+version: 0.1.0
+topics: [speech-to-text, speech-recognition, transcription, offline, asr]
+screenshots:
+  - description: Dictation in English, Spanish, Hindi, Japanese and Persian. Lighter words may still change.
+    path: doc/dictation.png
+
+environment:
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  code_assets: ^2.1.0
+  crypto: ^3.0.6
+  ffi: ^2.1.4
+  flutter:
+    sdk: flutter
+  hooks: ^2.0.0
+  native_toolchain_rust: ^1.2.0
+  path_provider: ^2.1.5
+  record: ^7.2.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+  record_platform_interface: ^2.2.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.flutter_tinyasr
+        pluginClass: FlutterTinyasrPlugin
+      ios:
+        pluginClass: FlutterTinyasrPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: FlutterTinyasrPlugin
+        sharedDarwinSource: true

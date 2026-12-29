@@ -1,0 +1,20 @@
+[package]
+name = "flutter_tinyasr"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+# cdylib: loaded by dart:ffi. staticlib: required by the Flutter build hook when an app links statically.
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+tinyasr = { path = "../third_party/tinyasr", features = ["c-api"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

@@ -1,0 +1,86 @@
+name: Prebuilt engines
+
+# Compiles the engine for all targets and puts the files in a release. See CONTRIBUTING.md.
+on:
+  push:
+    tags: ['native-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { target: android_arm, triple: armv7-linux-androideabi, clang: armv7a-linux-androideabi, runner: ubuntu-22.04 }
+          - { target: android_arm64, triple: aarch64-linux-android, clang: aarch64-linux-android, runner: ubuntu-22.04 }
+          - { target: android_x64, triple: x86_64-linux-android, clang: x86_64-linux-android, runner: ubuntu-22.04 }
+          # The older Ubuntu keeps the files usable on older Linux systems.
+          - { target: linux_x64, triple: x86_64-unknown-linux-gnu, runner: ubuntu-22.04 }
+          - { target: linux_arm64, triple: aarch64-unknown-linux-gnu, runner: ubuntu-22.04-arm }
+          - { target: ios_arm64, triple: aarch64-apple-ios, runner: macos-latest }
+          - { target: ios_sim_arm64, triple: aarch64-apple-ios-sim, runner: macos-latest }
+          - { target: ios_sim_x64, triple: x86_64-apple-ios, runner: macos-latest }
+          - { target: macos_arm64, triple: aarch64-apple-darwin, runner: macos-latest }
+          - { target: macos_x64, triple: x86_64-apple-darwin, runner: macos-latest }
+          - { target: windows_x64, triple: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { target: windows_arm64, triple: aarch64-pc-windows-msvc, runner: windows-latest }
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compile
+        env:
+          TRIPLE: ${{ matrix.triple }}
+          CLANG: ${{ matrix.clang }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          case "$TARGET" in
+            android_*)
+              linker="CARGO_TARGET_$(echo "$TRIPLE" | tr 'a-z-' 'A-Z_')_LINKER"
+              export "$linker=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/${CLANG}24-clang"
+              export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+              # The engine is written with NEON for 32-bit ARM, which Rust leaves off by default there.
+              if [ "$TARGET" = android_arm ]; then RUSTFLAGS="$RUSTFLAGS -C target-feature=+neon"; fi ;;
+            ios_*) export IPHONEOS_DEPLOYMENT_TARGET=15.0 ;;
+            macos_*) export MACOSX_DEPLOYMENT_TARGET=12.0 ;;
+            windows_*) export RUSTFLAGS="-C target-feature=+crt-static" ;;
+          esac
+          # Flutter renames the library when it puts it into an Apple app, which needs room in the header.
+          case "$TARGET" in ios_* | macos_*) export RUSTFLAGS="-C link-arg=-Wl,-headerpad_max_install_names" ;; esac
+          cargo build --release --locked --target "$TRIPLE"
+          mkdir -p ../out
+          for file in libflutter_tinyasr.so libflutter_tinyasr.dylib flutter_tinyasr.dll; do
+            if [ -f "target/$TRIPLE/release/$file" ]; then
+              cp "target/$TRIPLE/release/$file" "../out/flutter_tinyasr-$TARGET.${file##*.}"
+            fi
+          done
+          ls -l ../out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" out/* --verify-tag --title "$TAG" --notes "Compiled engines for flutter_tinyasr."
