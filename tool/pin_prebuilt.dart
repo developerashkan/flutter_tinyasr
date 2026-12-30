@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-
-import '../hook/prebuilt.dart';
+import 'package:flutter_tinyasr/src/prebuilt.dart';
 
 const _targets = [
   'android_arm',
@@ -41,7 +40,7 @@ Future<void> main(List<String> args) async {
     stdout.writeln('ok $target');
   }
   client.close();
-  final file = File.fromUri(Platform.script.resolve('../hook/prebuilt.dart'));
+  final file = File.fromUri(Platform.script.resolve('../lib/src/prebuilt.dart'));
   file.writeAsStringSync(
     file
         .readAsStringSync()

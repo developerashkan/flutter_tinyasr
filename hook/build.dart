@@ -2,15 +2,14 @@ import 'dart:io';
 
 import 'package:code_assets/code_assets.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter_tinyasr/src/prebuilt.dart';
 import 'package:hooks/hooks.dart';
 import 'package:native_toolchain_rust/native_toolchain_rust.dart';
-
-import 'prebuilt.dart';
 
 const _assetName = 'src/bindings.dart';
 
 /// Supplies the engine for the platform the app is built for: compiled in advance when a build is pinned in
-/// `prebuilt.dart`, otherwise compiled here from `third_party/tinyasr`, which needs Rust (https://rustup.rs).
+/// `lib/src/prebuilt.dart`, otherwise compiled here from `third_party/tinyasr`, which needs Rust (https://rustup.rs).
 void main(List<String> args) => build(args, (input, output) async {
   if (!input.config.buildCodeAssets) return;
   final target = _targetName(input.config.code);

@@ -119,8 +119,8 @@ typed events.
 ## What has been tested
 
 Version 0.1.0 was run on Linux: the engine with real models, and the example app from microphone to text in English,
-Spanish, Hindi, Japanese and Persian. The example also compiles for Android, iOS and Windows, but has not been run there
-yet, nor on macOS. Reports are welcome.
+Spanish, Hindi, Japanese and Persian. The example also compiles for Android, iOS, macOS and Windows, but has not been
+run there yet. Reports are welcome.
 
 ## License
 

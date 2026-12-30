@@ -34,7 +34,7 @@ With prebuilt engines, apps build without Rust. For each version of the engine:
    dart run tool/pin_prebuilt.dart https://github.com/OWNER/REPO/releases/download/native-v0.1.0
    ```
 
-3. Commit `hook/prebuilt.dart`, and remove the paragraph about Rust from the README the first time.
+3. Commit `lib/src/prebuilt.dart`, and remove the paragraph about Rust from the README the first time.
 
 Apps can still compile the engine themselves by setting `build_from_source: true` under
 `hooks: user_defines: flutter_tinyasr:` in their `pubspec.yaml`.
