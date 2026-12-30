@@ -3,6 +3,7 @@ description: >-
   Offline speech to text for Flutter in 73 languages. Microphone, model downloads and audio files included.
   Built on tinyasr.
 version: 0.1.0
+repository: https://github.com/developerashkan/flutter_tinyasr
 topics: [speech-to-text, speech-recognition, transcription, offline, asr]
 screenshots:
   - description: Dictation in English, Spanish, Hindi, Japanese and Persian. Lighter words may still change.

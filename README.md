@@ -109,9 +109,6 @@ typed events.
 
 **Linux**: the microphone needs `parecord`, from the package `pulseaudio-utils`.
 
-**Rust**: building your app compiles the engine, which needs [Rust](https://rustup.rs) on the computer that builds it. Users
-of the app need nothing. <!-- Remove this paragraph once prebuilt engines are pinned: see CONTRIBUTING.md. -->
-
 | | Minimum |
 | --- | --- |
 | Flutter | 3.44 |
@@ -122,8 +119,8 @@ of the app need nothing. <!-- Remove this paragraph once prebuilt engines are pi
 ## What has been tested
 
 Version 0.1.0 was run on Linux: the engine with real models, and the example app from microphone to text in English,
-Spanish, Hindi, Japanese and Persian. The example also compiles for Android (arm64, armv7, x64), but has not been run on a
-phone yet. The iOS, macOS and Windows parts have been neither compiled nor run. Reports are welcome.
+Spanish, Hindi, Japanese and Persian. The example also compiles for Android, iOS and Windows, but has not been run there
+yet, nor on macOS. Reports are welcome.
 
 ## License
 
